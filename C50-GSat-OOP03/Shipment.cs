@@ -1,5 +1,20 @@
 namespace C50_GSat_OOP03
 {
+    // ==================== Part 02 - Question 1 ====================
+    // 1 Update the Shipment Class
+    // Keep every member from Assignment 02, then make two members polymorphic:
+    //   Member          | Change
+    //   EstimatedCost   | Convert to a virtual property so each derived class can calculate its own cost.
+    //   PrintShipment() | Convert to a virtual method. Every child class will override it.
+    // Method Overloading - add two versions of the weight-update method:
+    //   # | Behavior
+    //   1 | Updates the shipment weight.
+    //   2 | Updates the shipment weight after adding the extra packing weight.
+
+    // Solution:
+    // Every member of Assignment 02 is kept. EstimatedCost and PrintShipment() are virtual,
+    // and UpdateWeight() has two overloads (see the comments next to each member).
+
     // Shipment is now a class (reference type) and the parent of all shipment types.
     // All the validation rules of Assignment 01 are kept.
     public class Shipment
@@ -94,8 +109,26 @@ namespace C50_GSat_OOP03
             DeliveryFee = newFee;
         }
 
+        // Overload 1: updates the shipment weight.
+        // The Weight setter already ignores values that are not greater than 0.
+        public void UpdateWeight(decimal newWeight)
+        {
+            Weight = newWeight;
+        }
+
+        // Overload 2: updates the shipment weight after adding the extra packing weight.
+        // Nothing changes if the new weight is not greater than 0 or the packing weight is negative.
+        public void UpdateWeight(decimal newWeight, decimal packingWeight)
+        {
+            if (newWeight <= 0 || packingWeight < 0)
+                return;
+
+            Weight = newWeight + packingWeight;
+        }
+
         // Prints all shipment information, including the estimated cost.
-        public void PrintShipment()
+        // It is virtual so that the child classes can override it.
+        public virtual void PrintShipment()
         {
             Console.WriteLine(ShipmentType);
             Console.WriteLine();
