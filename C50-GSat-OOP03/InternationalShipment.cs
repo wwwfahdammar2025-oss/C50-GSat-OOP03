@@ -37,7 +37,9 @@ namespace C50_GSat_OOP03
             CustomsFee = customsFee;
         }
 
+        // Part 02 - Question 3 (full question in StandardShipment.cs).
         // DeliveryFee + (Weight x 5) + CustomsFee
+        // base.EstimatedCost already calculates DeliveryFee + (Weight x 5).
         public override decimal EstimatedCost
         {
             get { return base.EstimatedCost + CustomsFee; }

@@ -23,6 +23,17 @@ namespace C50_GSat_OOP03
         {
         }
 
+        // ==================== Part 02 - Question 3 ====================
+        // 3 Override EstimatedCost
+        //   Class                 | Formula
+        //   StandardShipment      | uses the inherited calculation, unmodified
+        //   ExpressShipment       | DeliveryFee + (Weight x 5) + ExtraFee
+        //   InternationalShipment | DeliveryFee + (Weight x 5) + CustomsFee
+
+        // Solution:
+        // StandardShipment does NOT override EstimatedCost, so it uses the inherited
+        // calculation from Shipment: DeliveryFee + (Weight x 5).
+
         public override string ShipmentType
         {
             get { return "Standard Shipment"; }
