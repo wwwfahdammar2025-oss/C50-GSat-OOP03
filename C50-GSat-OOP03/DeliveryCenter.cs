@@ -21,6 +21,10 @@ namespace C50_GSat_OOP03
             }
         }
 
+        // Aggregation (Part 02 - Question 5): the center has a Driver, but it does not own it.
+        // The driver is created outside the center, can be null, and exists independently of it.
+        public Driver? Driver { get; set; }
+
         // Integer indexer: returns or replaces the shipment at the given position.
         // Invalid index: the getter returns null, the setter does nothing.
         public Shipment? this[int index]

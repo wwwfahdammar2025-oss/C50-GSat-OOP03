@@ -70,6 +70,9 @@ namespace C50_GSat_OOP03
         }
 
         // Destination: public read/write property.
+        // Composition (Part 02 - Question 5): every shipment owns exactly one DeliveryAddress.
+        // DeliveryAddress is a struct, so the shipment keeps its own copy inside itself.
+        // It can never be null, it is not shared with other shipments, and it cannot outlive the shipment.
         public DeliveryAddress Destination { get; set; }
 
         // EstimatedCost: calculated when requested (no field).
