@@ -92,7 +92,16 @@ namespace C50_GSat_OOP03
             return true;
         }
 
-        // PrintAllShipments: prints all the stored shipments.
+        // ==================== Part 02 - Question 6 ====================
+        // 6 Update DeliveryCenter
+        // - Keep: the Shipment array, AddShipment(), RemoveShipment(), and both indexers - all reused from Assignment 02.
+        // Modify PrintAllShipments() to loop through the array and simply call shipment.PrintShipment(); - no manual
+        // type-checking. That single call resolving to a different method per object is dynamic binding.
+
+        // Solution:
+        // The array, AddShipment(), RemoveShipment() and both indexers are kept as they are.
+        // PrintAllShipments() only loops and calls shipment.PrintShipment(). The type of each shipment
+        // is never checked: the runtime runs the PrintShipment() override of the real object (dynamic binding).
         public void PrintAllShipments()
         {
             bool hasShipments = false;
@@ -103,9 +112,11 @@ namespace C50_GSat_OOP03
                 if (shipment == null)
                     continue;
 
-                shipment.PrintShipment();
+                Console.WriteLine("------------------------------------------");
                 Console.WriteLine();
-                Console.WriteLine("----------------------------------------");
+
+                // One call: Standard, Express or International runs its own PrintShipment().
+                shipment.PrintShipment();
                 Console.WriteLine();
 
                 hasShipments = true;
