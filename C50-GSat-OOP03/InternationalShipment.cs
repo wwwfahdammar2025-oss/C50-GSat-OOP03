@@ -50,10 +50,14 @@ namespace C50_GSat_OOP03
             get { return "International Shipment"; }
         }
 
-        protected override void PrintExtraInfo()
+        // Part 02 - Question 4 (full question in StandardShipment.cs).
+        // Base fields, then Destination Country and Customs Fee, then Estimated Cost.
+        public override void PrintShipment()
         {
+            PrintBaseInfo();
             PrintLine("Destination Country", DestinationCountry);
             PrintLine("Customs Fee", $"{CustomsFee} EGP");
+            PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
         }
     }
 }

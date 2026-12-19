@@ -38,5 +38,22 @@ namespace C50_GSat_OOP03
         {
             get { return "Standard Shipment"; }
         }
+
+        // ==================== Part 02 - Question 4 ====================
+        // 4 Override PrintShipment()
+        // Every derived class overrides PrintShipment(). Base fields are inherited; each row below is additional to the base set.
+        //   Field                                          | Standard | Express | International
+        //   Tracking / Description / Weight / Delivery Fee | yes      | yes     | yes
+        //   Estimated Cost                                 | yes      | yes     | yes
+        //   Extra Fee                                      | -        | yes     | -
+        //   Destination Country                            | -        | -       | yes
+        //   Customs Fee                                    | -        | -       | yes
+
+        // Solution:
+        // StandardShipment has no additional fields, so the base version prints everything it needs.
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+        }
     }
 }

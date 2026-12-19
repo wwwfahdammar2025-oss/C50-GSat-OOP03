@@ -36,9 +36,13 @@ namespace C50_GSat_OOP03
             get { return "Express Shipment"; }
         }
 
-        protected override void PrintExtraInfo()
+        // Part 02 - Question 4 (full question in StandardShipment.cs).
+        // Base fields, then Extra Fee, then Estimated Cost.
+        public override void PrintShipment()
         {
+            PrintBaseInfo();
             PrintLine("Extra Fee", $"{ExtraFee} EGP");
+            PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
         }
     }
 }

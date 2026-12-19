@@ -130,6 +130,15 @@ namespace C50_GSat_OOP03
         // It is virtual so that the child classes can override it.
         public virtual void PrintShipment()
         {
+            PrintBaseInfo();
+            PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
+        }
+
+        // Prints the title and the fields that every shipment has.
+        // It is protected, so only this class and its child classes can use it.
+        // Destination is not printed because the field list of Part 02 - Question 4 does not include it.
+        protected void PrintBaseInfo()
+        {
             Console.WriteLine(ShipmentType);
             Console.WriteLine();
 
@@ -137,18 +146,6 @@ namespace C50_GSat_OOP03
             PrintLine("Description", Description);
             PrintLine("Weight", $"{Weight} KG");
             PrintLine("Delivery Fee", $"{DeliveryFee} EGP");
-            PrintLine("Destination", Destination.GetFullAddress());
-
-            // Child classes print their own extra data here.
-            PrintExtraInfo();
-
-            PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
-        }
-
-        // Child classes override this method to print their extra data.
-        // It is protected, so only this class and its child classes can use it.
-        protected virtual void PrintExtraInfo()
-        {
         }
 
         // Prints one line as "Label : Value" with aligned labels.
