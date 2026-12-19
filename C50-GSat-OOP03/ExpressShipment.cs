@@ -15,6 +15,7 @@ namespace C50_GSat_OOP03
             }
         }
 
+        // Part 02 - Question 2 (full question in StandardShipment.cs).
         // Constructor chaining: base(...) initializes all the inherited members.
         public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
             : base(trackingCode, description, weight, deliveryFee, destination)
