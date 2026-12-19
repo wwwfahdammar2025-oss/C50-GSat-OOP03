@@ -59,5 +59,20 @@ namespace C50_GSat_OOP03
             PrintLine("Customs Fee", $"{CustomsFee} EGP");
             PrintLine("Estimated Cost", $"{EstimatedCost} EGP");
         }
+
+        // ==================== Part 02 - Question 9 ====================
+        // 9 Sealed Method
+        // In InternationalShipment, add a virtual GenerateCustomsReport(). In PriorityInternationalShipment (inherits from InternationalShipment), override it and mark that override sealed.
+
+        // Solution:
+        // Step 1 (this class): GenerateCustomsReport() is virtual, so child classes can override it.
+        // Step 2 (PriorityInternationalShipment.cs): the override is marked sealed.
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine("Customs Report");
+            PrintLine("Tracking Code", TrackingCode);
+            PrintLine("Destination Country", DestinationCountry);
+            PrintLine("Customs Fee", $"{CustomsFee} EGP");
+        }
     }
 }
